@@ -1,5 +1,4 @@
 # Barra-a-Barra
-Juego de navegador sobre la carrera de un freestyler, de la plaza a la FMS y la Red Bull. Ficción no oficial.
 Juego de navegador, gratuito y sin ánimo de lucro, en el que creas a tu freestyler y vives su carrera: desde la plaza hasta las grandes competiciones.
 
 Qué puedes hacer
