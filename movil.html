@@ -1660,7 +1660,7 @@ function ecoMonth(){ecoI();const e=S.eco,fms=S.league==='fms',cf=CF();e.last=e.l
  (S.spons||[]).forEach(x=>cash(x.g==='e'?500:250,'Patrocinio '+x.b));
  if(S.mus.merch){cash(S.mus.merch,'Merchandising');S.mus.merch=0}
  musMonth();
- cash(-(400+(fms?240:0)+3*S.fama)*cf,'Gastos de vida');
+ cash(-(380+(fms?90:0)+2*S.fama)*cf,'Gastos de vida');
  if(S.cash<0){S.mood=C(S.mood-3);S.form=C(S.form-1);if(S.cash<-800&&!S.job){S.job=true;say('Con la cuenta en rojo te ves obligado a volver a trabajar.')}}
  else{if(S.job)S.mood=C(S.mood-1);else if(S.cash<250)S.mood=C(S.mood-1)}}
 {const _m=monthly;monthly=function(){_m();ecoMonth()}}
