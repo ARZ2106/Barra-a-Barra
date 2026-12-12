@@ -343,7 +343,7 @@ try{S=JSON.parse(localStorage.getItem('fl6'))}catch(e){S=null}
 const nrm=()=>{typeof ecoI==='function'&&ecoI();if(!S||typeof S.fama!=='number')return;const f=S.fama+(S.fr||0);S.fama=Math.min(100,Math.max(0,Math.round(f)));S.fr=S.fama>=100?0:Math.max(-1,Math.min(1,f-S.fama));S.rep=Math.min(100,Math.round(S.rep))};
 const save=()=>{nrm();try{localStorage.setItem('fl6',JSON.stringify(S))}catch(e){}};
 const PER=/^(Ganas|Pierdes|Te |Tu |Tú|Entras|Llegas|Decides|Empiezas|No te|Caes|Terminas)/;
-const ATK=()=>Object.keys(ST),bump=(k,d)=>{const o=S.st[k];if(d>0&&Math.random()>C(1-(o-45)/65,.08,1)*.55)return false;S.st[k]=C(o+d,1,99);return S.st[k]!==o};
+const ATK=()=>Object.keys(ST),bump=(k,d)=>{const o=S.st[k];if(d>0&&Math.random()>C(1-(o-42)/58,.06,1)*.3)return false;S.st[k]=C(o+d,1,99);return S.st[k]!==o};
 const say=t=>{S.log.unshift(t);S.log=S.log.slice(0,10);};
 const yr=()=>Math.floor((S.m-1)/12)+1;
 const ttl=s=>{LASTP=0;if(typeof ecoPrize==='function')ecoPrize(s);if(/^Campe/.test(s)&&typeof chPush==='function')chPush(s,LASTP);return s+' · Año '+yr()};
@@ -592,7 +592,7 @@ function npcMoves(){if(!S.mvs)S.mvs=[];const used=new Set();
 /* Mural de noticias del mundo: no todo gira en torno al jugador */
 const exOn=e=>{const x=S.inv&&S.inv.ex;if(!x||x.done&&x.done[e.k])return false;if(e.k==='fms'){if(S.league==='fms'||!x.fms)return false;const L=S.lg&&S.lg[S.country];return !!L&&exLeague(L)===e.j}if(e.k==='ws'){if(S.q.ws||!x.ws||!S.wsl)return false;return exLeague(S.wsl)===e.j}return false};
 function exGen(){const sc=S.fama*.6+S.rep*.4,o={fms:null,ws:null,done:{}};if(S.league!=='fms'&&S.fama>=8&&Math.random()<C((sc-10)/110,0,.4))o.fms=1;if(sc>=35&&Math.random()<C((sc-30)/130,0,.3))o.ws=1;return o}
-function invites(){const s=S.st,fl=(s.flow+s.tec)/2,sc5=fl*.5+S.fama*.25+S.rep*.15;let p5=C((sc5-40)/40,0,.35);if(S.rep<25||S.fama<12)p5=0;if(S.last5v===S.season-1)p5*=.6;
+function invites(){const s=S.st,fl=(s.flow+s.tec)/2,sc5=fl*.5+S.fama*.25+S.rep*.15;let p5=C((sc5-40)/40,0,.35);if(S.rep<25||S.fama<12||Math.round(pw())<90)p5=0;if(S.last5v===S.season-1)p5*=.6;
  const sc=fl*.6+S.fama*.8+S.rep*.3,pf=C((sc-35)/40,.05,.9);S.inv={v5:Math.random()<p5,ex:exGen()};
  ['fu1','fu2'].forEach(k=>{S.inv[k]=null;if(S.rep<100&&Math.random()<pf)S.inv[k]=S.rep<15?'normal':S.rep<35?'coest':'estelar'})}
 function spYear(){const s=(S.spons||[])[0];S.spc=null;if(!s)return;if(s.y>=S.season)return;S.spons=[];const wants=Math.random()<C(.3+S.rep/150+S.fama/250,.15,.9);S.spRen={b:s.b,wants}}
@@ -607,7 +607,7 @@ function ap(e){const k=e.k,u=S.league==='under';
  if(k==='fms')return S.league==='fms'||exOn(e);if(k==='ws')return !!S.q.ws||exOn(e);
  if(k==='ureg')return u&&spaced(e);if(k==='fmsu')return u&&!!S.q.fmsu;if(k==='tp')return u&&S.upts>=6;
  if(k==='plaza')return u?spaced(e):!ENT.some(x=>x.mo===e.mo&&x.k!=='plaza'&&ap(x));
- if(moOn()&&(k==='regA'||k==='regB'||k==='nac'||k==='inter'||k==='v5'||k==='tp'))return false;if(k==='v5')return !!S.inv.v5;if(k==='fu1'||k==='fu2')return u||S.inv[k]!=null;
+ if(moOn()&&(k==='regA'||k==='regB'||k==='nac'||k==='inter'||k==='v5'||k==='tp'))return false;if(k==='v5')return !!S.inv.v5&&Math.round(pw())>=90;if(k==='fu1'||k==='fu2')return u||S.inv[k]!=null;
  if(k==='fin')return false;if(k==='regA'||k==='regB')return !(S.regY===S.season&&S.regK&&S.regK!==k);if(k==='nac')return !!S.q.nac;if(k==='inter')return !!S.q.int;if(k==='fi')return !!S.q.fi;return false}
 function nextEv(){const cm=(S.m-1)%12+1;for(let j=1;j<=ENT.length;j++){const i=(S.ei+j)%ENT.length,e=ENT[i];if(ap(e)){const months=i>S.ei?e.mo-cm:12-cm+e.mo;return{e,i,months,weeks:Math.max(0,months*4+wkOf(i)-(S.wk||1))}}}return null}
 /* ===== Mercado de fichajes (traspasos entre FMS) ===== */
@@ -687,7 +687,7 @@ function endJ(){const L=LG(T.lg),j=T.j;applyJ(L,T.b);L.last=lastOf(j,T.b);
  S.pend.ev=null;S.last=S.m;save();show('jor')}
 /* ===== Tiempo ===== */
 function monthly(){drift();const p=S.plan,g=()=>bump(P(ATK()),1);
- if(p==='rest')S.mood+=4;else{if(Math.random()<.6||p==='hard')g();if(p==='hard'){if(Math.random()<.5)g();S.mood-=3;if(Math.random()<.25)bump(P(ATK()),-1)}}
+ if(p==='rest')S.mood+=4;else{if(Math.random()<.45||p==='hard')g();if(p==='hard'){if(Math.random()<.35)g();S.mood-=3;if(Math.random()<.25)bump(P(ATK()),-1)}}
  if(S.m-S.last>2&&Math.random()<.35)bump(P(ATK()),-1);if(yr()>12&&Math.random()<Math.min(.4,(yr()-12)*.04))bump(P(ATK()),-1);
  S.mood=C(S.mood+(Math.min(72,62+S.rep/14+S.fama/16)-S.mood)*.18);if(S.m-S.last>2)S.form=Math.max(70,S.form-(p==='rest'?5:3));S.fama=Math.max(0,S.fama-.3)}
 function roll(cr){if(S.spRen)return LIFE.findIndex(x=>x.ren);if(Math.random()>1-Math.pow(.42,cr))return null;let ix=LIFE.map((x,i)=>i).filter(i=>(!LIFE[i].c||LIFE[i].c())&&i!==S.lastLife);const lh=S.lh||[],fx=ix.filter(i=>!lh.includes(i));if(fx.length>=4)ix=fx;if(!ix.length)return null;const pr=ix.find(i=>LIFE[i].pri);return pr!=null&&Math.random()<.6?pr:P(ix)}
@@ -1594,7 +1594,7 @@ OFF.sp={n:'Spotify',h:'Spotify_sim',f:2000,col:'#1db954',ini:'SP'};OFF.yt={n:'Yo
 const EUR=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';
 const CF=()=>({España:1,México:.8,Chile:.9,Colombia:.75,Argentina:.7}[S.country]||1);
 function ecoI(){if(!S||!S.name)return;
- if(S.cash===undefined){S.cash=S.league==='fms'?800:200;S.job=S.league!=='fms'}
+ if(S.cash===undefined){S.cash=S.league==='fms'?600:150;S.job=S.league!=='fms'}
  if(!S.eco)S.eco={mi:0,me:0,yi:0,ye:0,ln:[],last:[],buy:{}};
  if(!S.mus)S.mus={songs:[],studio:0,lis:0,subs:0,tS:0,tV:0,rm:-99,gm:-99,fm:-99,bm:-99,ms:{},gigs:0,deal:0,merch:0,fuT:0};
  if(S.fuN===undefined)S.fuN=0}
@@ -1613,23 +1613,23 @@ const potOf=k=>k==='plaza'||k==='ureg'?Math.round(feeOf(k)*32*.8):0;
 function prizeOf(s){const t=s.toLowerCase();if(/world series/.test(t))return 6000;if(/fms internacional/.test(t))return 5000;
  if(/red bull/.test(t)){if(/internacional/.test(t))return 6000;if(/nacional/.test(t))return 1500;if(/5 vidas/.test(t))return 2500;if(/regional/.test(t))return 400;return 250}
  if(/fms/.test(t)&&/under/.test(t))return 600;if(/fms/.test(t))return 4000;return 200}
-function ecoPrize(s){try{if(!S||!/^Campe/.test(s))return;let p=Math.round(prizeOf(s)*.5*CF());try{if(s.indexOf(evName('plaza'))>=0)p=potOf('plaza');else if(s.indexOf(evName('ureg'))>=0)p=potOf('ureg')}catch(x){}LASTP=p;cash(p,'Premio: '+s.replace(/^Campeón /,''));say('Premio en metálico: '+EUR(p)+'.')}catch(e){}}
+function ecoPrize(s){try{if(!S||!/^Campe/.test(s))return;let p=Math.round(prizeOf(s)*.35*CF());try{if(s.indexOf(evName('plaza'))>=0)p=potOf('plaza');else if(s.indexOf(evName('ureg'))>=0)p=potOf('ureg')}catch(x){}LASTP=p;cash(p,'Premio: '+s.replace(/^Campeón /,''));say('Premio en metálico: '+EUR(p)+'.')}catch(e){}}
 /* gancho de FU y fin de liga */
 {const _bs=brStart;brStart=function(k){const f=feeOf(k);if(f&&!S.feeP&&!canPay(k)){say('No puedes pagar la inscripción de '+evName(k)+'.');show('ev');return}if(f&&!S.feeP){ecoI();cash(-f,'Inscripción: '+evName(k))}return _bs.apply(this,arguments)};
- const _ra=rbAfter;rbAfter=function(w,sc){const sp=T&&T.spec,r=T&&T.r;_ra.apply(this,arguments);try{if(sp&&sp.k==='inter'){ecoI();const pay=Math.round([500,900,1400,2000][Math.min(r,3)]*CF());cash(pay,'Red Bull Internacional · '+sp.stages[r]);say((w?'Pasas ronda en la Red Bull Internacional: +':'Caes en la Red Bull Internacional, pero te llevas +')+EUR(pay)+' por esta ronda.')}}catch(e){}};
- const _fe=fuEnd;fuEnd=function(t){ecoI();S.fuN++;cash(Math.round(70*CF()),'Cachet FU');_fe(t)};
+ const _ra=rbAfter;rbAfter=function(w,sc){const sp=T&&T.spec,r=T&&T.r;_ra.apply(this,arguments);try{if(sp&&sp.k==='inter'){ecoI();const pay=Math.round([350,600,950,1400][Math.min(r,3)]*CF());cash(pay,'Red Bull Internacional · '+sp.stages[r]);say((w?'Pasas ronda en la Red Bull Internacional: +':'Caes en la Red Bull Internacional, pero te llevas +')+EUR(pay)+' por esta ronda.')}}catch(e){}};
+ const _fe=fuEnd;fuEnd=function(t){ecoI();S.fuN++;cash(Math.round(50*CF()),'Cachet FU');_fe(t)};
  const _fd=fuDone;fuDone=function(){ecoI();S.fuN++;_fd()};
- const _se=seasonEnd;seasonEnd=function(lg,pos){const r=_se(lg,pos);try{const k=lg==='ws'?1:.6,p=pos===1?0:pos<=3?900:pos<=6?350:150;if(p)cash(Math.round(p*k*CF()),'Premios de liga')}catch(e){}return r};
- const _ej=endJ;endJ=function(){try{ecoI();if(T&&T.lg&&!T.x){const cc=Math.round((800+6*S.fama)*(T.lg==='ws'?1.3:1)*CF());cash(cc,'Caché de jornada · '+lgName(T.lg));say('Cobras el caché de la jornada: '+EUR(cc)+'.')}}catch(e){}return _ej.apply(this,arguments)};
+ const _se=seasonEnd;seasonEnd=function(lg,pos){const r=_se(lg,pos);try{const k=lg==='ws'?.8:.45,p=pos===1?0:pos<=3?900:pos<=6?350:150;if(p)cash(Math.round(p*k*CF()),'Premios de liga')}catch(e){}return r};
+ const _ej=endJ;endJ=function(){try{ecoI();if(T&&T.lg&&!T.x){const cc=Math.round((600+4*S.fama)*(T.lg==='ws'?1.3:1)*CF());cash(cc,'Caché de jornada · '+lgName(T.lg));say('Cobras el caché de la jornada: '+EUR(cc)+'.')}}catch(e){}return _ej.apply(this,arguments)};
  const _jf=joinFMS;joinFMS=function(){const w=S.league==='fms';_jf.apply(this,arguments);if(!w){ecoI();if(S.job){S.job=false;say('Dejas el trabajo: ahora vives de esto.')}}};
  const _by=buildYear;buildYear=function(pos){const r=_by(pos);try{ecoI();if(S.pendYear){S.pendYear.fin=[S.eco.yi,S.eco.ye,S.cash]}S.eco.yi=0;S.eco.ye=0}catch(e){}return r}}
 /* mensual */
 function ecoMonth(){ecoI();const e=S.eco,fms=S.league==='fms',cf=CF();e.last=e.ln.slice();e.ln=[];e.mi=0;e.me=0;
- if(S.job)cash(650*cf,'Trabajo');
- (S.spons||[]).forEach(x=>cash(x.g==='e'?700:350,'Patrocinio '+x.b));
+ if(S.job)cash(520*cf,'Trabajo');
+ (S.spons||[]).forEach(x=>cash(x.g==='e'?500:250,'Patrocinio '+x.b));
  if(S.mus.merch){cash(S.mus.merch,'Merchandising');S.mus.merch=0}
  musMonth();
- cash(-(340+(fms?160:0)+2*S.fama)*cf,'Gastos de vida');
+ cash(-(400+(fms?240:0)+3*S.fama)*cf,'Gastos de vida');
  if(S.cash<0){S.mood=C(S.mood-3);S.form=C(S.form-1);if(S.cash<-800&&!S.job){S.job=true;say('Con la cuenta en rojo te ves obligado a volver a trabajar.')}}
  else{if(S.job)S.mood=C(S.mood-1);else if(S.cash<250)S.mood=C(S.mood-1)}}
 {const _m=monthly;monthly=function(){_m();ecoMonth()}}
@@ -1648,7 +1648,7 @@ function musMonth(){const M=S.mus;if(!M.songs.length)return;let st=0,vw=0;
  M.songs.forEach(s=>{s.age=S.m-s.m0;const dec=Math.exp(-s.age/7),vm=s.vir>0?s.vm:1;if(s.vir>0)s.vir--;
   const x=Math.round(s.b*Math.pow(s.q/50,2)*(1+S.fama/60)*dec*(1+s.bo)*vm*rnd(.8,1.2)*(s.age===0?.7:1)),y=Math.round(x*s.vr*rnd(.8,1.2));s.s+=x;s.v+=y;st+=x;vw+=y});
  M.tS+=st;M.tV+=vw;M.lis=Math.round(M.lis*.5+st/3*.5);M.subs+=Math.round(vw*.004*rnd(.7,1.3));
- const rev=(st*.0028+vw*.0016)*(M.songs.reduce((a,s)=>a+s.sh,0)/M.songs.length);if(rev>=1)cash(rev,'Música (Spotify + YouTube)');
+ const rev=(st*.002+vw*.0011)*(M.songs.reduce((a,s)=>a+s.sh,0)/M.songs.length);if(rev>=1)cash(rev,'Música (Spotify + YouTube)');
  const hit=(key,val,ls,fn)=>{ls.forEach(n=>{if(val>=n&&!M.ms[key+n]){M.ms[key+n]=1;fn(n)}})};
  try{hit('S',M.tS,[1e4,5e4,1e5,5e5,1e6,5e6,1e7,5e7],n=>post('sp',pu([`${S.name} supera las ${fmtN(n)} reproducciones en Spotify.`,`Los temas de ${S.name} ya suman ${fmtN(n)} reproducciones en Spotify. Gracias por escuchar 🎧`,`${fmtN(n)} reproducciones para ${S.name} en Spotify.`],null),{k:'liga',boost:1.2,fans:['pos',2]}));
   hit('V',M.tV,[1e4,5e4,1e5,5e5,1e6,5e6,1e7],n=>post('yt',pu([`${S.name} alcanza las ${fmtN(n)} visualizaciones en YouTube.`,`Los vídeos de ${S.name} suman ya ${fmtN(n)} visualizaciones.`,`${fmtN(n)} visualizaciones para ${S.name}: el canal no para de crecer.`],null),{k:'liga',boost:1.2,fans:['pos',2]}));
@@ -1668,7 +1668,7 @@ function musRec(k){ecoI();const M=S.mus,cost={home:M.studio?0:180,studio:1400,fu
 const VEN=[['una sala pequeña',120,6,100],['una sala mediana',400,8,350],['una gran sala',1200,10,1200],['un recinto grande',3500,12,4500],['un festival',8000,10,12000]];
 function musGig(){ecoI();const M=S.mus;if(S.m-M.gm<3)return;const d=S.fama*9+M.lis/40+S.rep*2;let v=0;VEN.forEach((x,i)=>{if(d>=x[1]*.5)v=i});const V0=VEN[v];
  const a=snap(),c0=S.cash;if(S.cash<V0[3]*.3&&S.cash<0)return;
- const att=Math.round(V0[1]*C(.45+S.fama/160+rnd(-.15,.15),.2,1)),inc=att*V0[2]*.35;cash(inc,'Concierto');cash(-V0[3],'Gastos del concierto');M.gm=S.m;M.gigs++;
+ const att=Math.round(V0[1]*C(.45+S.fama/160+rnd(-.15,.15),.2,1)),inc=att*V0[2]*.25;cash(inc,'Concierto');cash(-V0[3],'Gastos del concierto');M.gm=S.m;M.gigs++;
  S.fama=Math.max(0,S.fama+[1,1.5,2.5,3.5,5][v]);S.rep+=v>=2?1:0;S.mood=C(S.mood+4);S.form=C(S.form-3);if(Math.random()<.5)bump('car',1);
  try{post(fan(),`Ayer en el concierto de ${S.name} en ${V0[0].replace(/^una? /,'')}. ${P(['Qué nivel en directo 🔥','Se lo montó de lujo.','Volvería mañana mismo.','Pelos de punta con las barras nuevas.'])}`,{k:'liga',fans:['pos',2]})}catch(e){}
  const n=S.cash-c0;MSG={h:'Concierto en '+V0[0],sub:'Música en directo',t:`Asisten ${att} personas de ${V0[1]} de aforo. ${att>=V0[1]*.8?'Casi lleno y la gente canta tus barras.':att>=V0[1]*.55?'Buen ambiente y buena respuesta del público.':'Queda algo vacío, pero los que están lo viven.'} ${n>=0?'Sales con beneficios.':'Los gastos superan lo recaudado esta vez.'}`,chips:chips(a)+cashChip(n),go:()=>show('mus')};save();show('msg')}
