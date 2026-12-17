@@ -639,7 +639,7 @@ function ap(e){const k=e.k,u=S.league==='under';
  if(k==='ureg')return u&&spaced(e);if(k==='fmsu')return u&&!!S.q.fmsu;if(k==='tp')return u&&S.upts>=6;
  if(k==='plaza')return u?spaced(e):!ENT.some(x=>x.mo===e.mo&&x.k!=='plaza'&&ap(x));
  if(moOn()&&(k==='regA'||k==='regB'||k==='nac'||k==='inter'||k==='v5'||k==='tp'))return false;if(k==='v5')return !!S.inv.v5&&Math.round(pw())>=90;if(k==='fu1'||k==='fu2')return u||S.inv[k]!=null;
- if(k==='fin')return false;if(k==='regA'||k==='regB')return !(S.regY===S.season&&S.regK&&S.regK!==k);if(k==='nac')return !!S.q.nac;if(k==='inter')return !!S.q.int;if(k==='fi')return !!S.q.fi;return false}
+ if(k==='fin')return false;if(k==='regA'||k==='regB')return !S.q.nac&&!S.q.int&&!(S.regY===S.season&&S.regK&&S.regK!==k);if(k==='nac')return !!S.q.nac&&!S.q.int;if(k==='inter')return !!S.q.int;if(k==='fi')return !!S.q.fi;return false}
 function nextEv(){const cm=(S.m-1)%12+1;for(let j=1;j<=ENT.length;j++){const i=(S.ei+j)%ENT.length,e=ENT[i];if(ap(e)){const months=i>S.ei?e.mo-cm:12-cm+e.mo;return{e,i,months,weeks:Math.max(0,months*4+wkOf(i)-(S.wk||1))}}}return null}
 /* ===== Mercado de fichajes (traspasos entre FMS) ===== */
 function mkWindow(pos){S.trs={offer:null,tried:{},phase:'req',pos,msg:'',chips:''};S.trOpen=true;
