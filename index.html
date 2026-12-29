@@ -1077,7 +1077,7 @@ function fuEnd(tier){const c=B.crowd,mu={rookie:.7,normal:1,coest:1.3,estelar:1.
  const tx=c>=65?'El parque se vuelve loco con tu batalla.':c>=45?'Buen nivel: la gente te respeta.':'Noche floja, pero el parque aplaude el intento.';
  FUC.forEach(s=>s.ms.forEach(m=>{if(m[0]===S.name)m[2]=Math.round(c)}));fuStore(FUK,FUC);
  S.pend.ev=null;say('FU · Monster: '+tx);save();MSG={h:'Reacción del parque: '+Math.round(c)+'%',sub:'FU · Monster',t:tx+' No hay ganador: es freestyle por puro disfrute.',chips:chips(FUS||snap()),go:()=>{T=null;show('hub')}};show('msg')}
-function fuLose(){FUC[0].ms[0][0]=P(S.pool.filter(n=>n.lg==='under')).name;fuLineup(()=>fuDone(false))}
+function fuLose(){let w=null;try{const f=T.rounds[T.rounds.length-1][0];w=f.w&&!f.w.you?f.w.name:null}catch(e){}FUC[0].ms[0][0]=w||P(S.pool.filter(n=>n.lg==='under')).name;fuLineup(()=>fuDone(false))}
 function fuDone(){S.fama+=1;fuStore(FUK,FUC);S.pend.ev=null;say('FU · Monster: no pasas del mini-torneo de rookies, pero el parque te vio.');save();T=null;show('hub')}
 
 /* ===== Red Bull 5 vidas ===== */
